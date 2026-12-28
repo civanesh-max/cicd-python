@@ -1,4 +1,4 @@
-name: Python CI/CD
+name: Python CI/CD Pipeline
 
 on:
   push:
@@ -40,4 +40,4 @@ jobs:
           IMAGE="ghcr.io/${GITHUB_REPOSITORY,,}"
           echo "$TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
           docker build -t "$IMAGE:latest" -t "$IMAGE:$GITHUB_SHA" .
-          docker push --all-tags "$IMAGE"
+          docker push --all-tags "$IMAGE" 
